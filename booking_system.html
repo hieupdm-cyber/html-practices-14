@@ -1,106 +1,158 @@
+
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đặt vé máy bay</title>
     <style>
         body {
-            font-family: Times New Roman, sans-serif;
+            font-family: "Times New Roman", serif;
             margin: 20px;
         }
+
         fieldset {
             margin-bottom: 20px;
             padding: 10px;
         }
+
         legend {
             font-weight: bold;
         }
     </style>
 </head>
+
 <body>
     <h2>Đặt vé máy bay</h2>
 
-    <form method="post"> 
+    <form method="post" action="/booking">
         <fieldset>
             <legend>Thông tin cá nhân</legend>
-            Tên: <input type="text" name="name" required placeholder="Nhập tên"><br><br>
-            Email: <input type="email" name="email" required placeholder="Nhập email"><br><br>
-            <label for="gender">Giới tính:</label>
-            <input type="radio" name="gender" value="male" required> Nam
-            <input type="radio" name="gender" value="female" required> Nữ
-            <input type="radio" name="gender" value="other" required> Khác
+
+            <label for="name">Tên:</label>
+            <input type="text" name="name" id="name" required placeholder="Nhập tên">
+            <br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required placeholder="Nhập email">
+            <br><br>
+
+            <label for="phone">Số điện thoại:</label>
+            <input type="tel" name="phone" id="phone" required placeholder="Nhập số điện thoại">
+            <br><br>
+
+            <span>Giới tính:</span>
+
+            <input type="radio" name="gender" id="male" value="male" required>
+            <label for="male">Nam</label>
+
+            <input type="radio" name="gender" id="female" value="female">
+            <label for="female">Nữ</label>
+
+            <input type="radio" name="gender" id="other" value="other">
+            <label for="other">Khác</label>
+
             <br><br>
         </fieldset>
 
         <fieldset>
             <legend>Thông tin chuyến bay</legend>
+
+            <label for="flight">Chuyến bay:</label>
+            <select name="flight" id="flight" required>
+                <option value="">-- Chọn chuyến bay --</option>
+                <option value="VN123">VN123 - Hà Nội - TP. Hồ Chí Minh</option>
+                <option value="VJ456">VJ456 - Đà Nẵng - Hà Nội</option>
+                <option value="QH789">QH789 - Hà Nội - Phú Quốc</option>
+                <option value="VN246" disabled>VN246 - Đã hủy</option>
+                <option value="VJ135">VJ135 - Hà Nội - Bangkok</option>
+            </select>
+            <br><br>
+
             <label for="flight-date">Ngày bay:</label>
-            <input type="date" name="flight-date" id="flight-date" required><br><br>
+            <input type="date" name="flight-date" id="flight-date" required>
+            <br><br>
+
             <label for="seat-class">Hạng ghế:</label>
             <select name="seat-class" id="seat-class" required>
+                <option value="">-- Chọn hạng ghế --</option>
                 <option value="economy">Phổ thông</option>
                 <option value="business">Thương gia</option>
                 <option value="first">Hạng nhất</option>
-            </select><br><br>
+            </select>
+            <br><br>
         </fieldset>
-            <input type="submit" value="Gửi đi">
-    </form>    
+
+        <input type="submit" value="Gửi đi">
+    </form>
 
     <h2>Lịch bay hôm nay</h2>
+
     <table border="1">
         <thead>
             <tr>
-                <th>Chuyến bay</th>
-                <th>Hãng bay</th>
-                <th>Điểm đi</th>
-                <th>Điểm đến</th>
-                <th>Giờ khởi hành</th>
-                <th>Trạng thái</th>
+                <th scope="col">Chuyến bay</th>
+                <th scope="col">Hãng bay</th>
+                <th scope="col">Điểm đi</th>
+                <th scope="col">Điểm đến</th>
+                <th scope="col">Giờ khởi hành</th>
+                <th scope="col">Trạng thái</th>
             </tr>
         </thead>
+
         <tbody>
-        <tr>
-            <td>VN123</td>
-            <td>Vietnam Airlines</td>
-            <td>Hà Nội</td>
-            <td>TP. Hồ Chí Minh</td>
-            <td>08:30</td>
-            <td>Đúng giờ</td>
-        </tr>
-        <tr>
-            <td>VJ456</td>
-            <td>Vietjet Air</td>
-            <td>Đà Nẵng</td>
-            <td>Hà Nội</td>
-            <td>10:15</td>
-            <td>Trễ giờ</td>
-        </tr>
-        <tr>
-            <td>QH789</td>
-            <td>Bamboo Airways</td>
-            <td>Hà Nội</td>
-            <td>Phú Quốc</td>
-            <td>12:45</td>
-            <td>Đúng giờ</td>
-        </tr>
-        <tr>
-            <td>VN246</td>
-            <td>Vietnam Airlines</td>
-            <td>TP. Hồ Chí Minh</td>
-            <td>Singapore</td>
-            <td>15:20</td>
-            <td>Đã hủy</td>
-        </tr>
-        <tr>
-            <td>VJ135</td>
-            <td>Vietjet Air</td>
-            <td>Hà Nội</td>
-            <td>Bangkok</td>
-            <td>18:00</td>
-            <td>Đang lên máy bay</td>
-        </tr>
+            <tr>
+                <td>VN123</td>
+                <td>Vietnam Airlines</td>
+                <td>Hà Nội</td>
+                <td>TP. Hồ Chí Minh</td>
+                <td rowspan="2">08:30</td>
+                <td>Đúng giờ</td>
+            </tr>
+
+            <tr>
+                <td>VJ456</td>
+                <td>Vietjet Air</td>
+                <td>Đà Nẵng</td>
+                <td>Hà Nội</td>
+                <td>Trễ giờ</td>
+            </tr>
+
+            <tr>
+                <td>QH789</td>
+                <td>Bamboo Airways</td>
+                <td>Hà Nội</td>
+                <td>Phú Quốc</td>
+                <td>12:45</td>
+                <td>Đúng giờ</td>
+            </tr>
+
+            <tr>
+                <td>VN246</td>
+                <td>Vietnam Airlines</td>
+                <td>TP. Hồ Chí Minh</td>
+                <td>Singapore</td>
+                <td colspan="2">ĐÃ HỦY</td>
+            </tr>
+
+            <tr>
+                <td>VJ135</td>
+                <td>Vietjet Air</td>
+                <td>Hà Nội</td>
+                <td>Bangkok</td>
+                <td>18:00</td>
+                <td>Đang lên máy bay</td>
+            </tr>
         </tbody>
+
+        <tfoot>
+            <tr>
+                <th scope="row" colspan="5">Tổng số chuyến bay</th>
+                <td>5</td>
+            </tr>
+        </tfoot>
     </table>
 </body>
+
 </html>
