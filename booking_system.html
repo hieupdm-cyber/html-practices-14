@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt vé máy bay</title>
+    <style>
+        body {
+            font-family: Times New Roman, sans-serif;
+            margin: 20px;
+        }
+        fieldset {
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+        legend {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Đặt vé máy bay</h2>
+
+    <form method="post"> 
+        <fieldset>
+            <legend>Thông tin cá nhân</legend>
+            Tên: <input type="text" name="name" required placeholder="Nhập tên"><br><br>
+            Email: <input type="email" name="email" required placeholder="Nhập email"><br><br>
+            <label for="gender">Giới tính:</label>
+            <input type="radio" name="gender" value="male" required> Nam
+            <input type="radio" name="gender" value="female" required> Nữ
+            <input type="radio" name="gender" value="other" required> Khác
+            <br><br>
+        </fieldset>
+
+        <fieldset>
+            <legend>Thông tin chuyến bay</legend>
+            <label for="flight-date">Ngày bay:</label>
+            <input type="date" name="flight-date" id="flight-date" required><br><br>
+            <label for="seat-class">Hạng ghế:</label>
+            <select name="seat-class" id="seat-class" required>
+                <option value="economy">Phổ thông</option>
+                <option value="business">Thương gia</option>
+                <option value="first">Hạng nhất</option>
+            </select><br><br>
+        </fieldset>
+            <input type="submit" value="Gửi đi">
+    </form>    
+
+    <h2>Lịch bay hôm nay</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Chuyến bay</th>
+                <th>Hãng bay</th>
+                <th>Điểm đi</th>
+                <th>Điểm đến</th>
+                <th>Giờ khởi hành</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>VN123</td>
+            <td>Vietnam Airlines</td>
+            <td>Hà Nội</td>
+            <td>TP. Hồ Chí Minh</td>
+            <td>08:30</td>
+            <td>Đúng giờ</td>
+        </tr>
+        <tr>
+            <td>VJ456</td>
+            <td>Vietjet Air</td>
+            <td>Đà Nẵng</td>
+            <td>Hà Nội</td>
+            <td>10:15</td>
+            <td>Trễ giờ</td>
+        </tr>
+        <tr>
+            <td>QH789</td>
+            <td>Bamboo Airways</td>
+            <td>Hà Nội</td>
+            <td>Phú Quốc</td>
+            <td>12:45</td>
+            <td>Đúng giờ</td>
+        </tr>
+        <tr>
+            <td>VN246</td>
+            <td>Vietnam Airlines</td>
+            <td>TP. Hồ Chí Minh</td>
+            <td>Singapore</td>
+            <td>15:20</td>
+            <td>Đã hủy</td>
+        </tr>
+        <tr>
+            <td>VJ135</td>
+            <td>Vietjet Air</td>
+            <td>Hà Nội</td>
+            <td>Bangkok</td>
+            <td>18:00</td>
+            <td>Đang lên máy bay</td>
+        </tr>
+        </tbody>
+    </table>
+</body>
+</html>
